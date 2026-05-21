@@ -1,0 +1,13 @@
+<RCC>
+    <qresource prefix="/img">
+        <file>img/chek.svg</file>
+        <file>img/unchek.svg</file>
+        <file>img/green.svg</file>
+        <file>img/red.svg</file>
+        <file>img/rb_chek.svg</file>
+        <file>img/rb_unchek.svg</file>
+        <file>img/tab.svg</file>
+        <file>img/sp.svg</file>
+        <file>img/pusk.svg</file>
+    </qresource>
+</RCC>

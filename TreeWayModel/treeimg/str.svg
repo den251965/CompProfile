@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" version="1.1">
+  <line x1="4" y1="50" x2="60" y2="50" stroke="black" stroke-width="4"/>
+  <line x1="16" y1="50" x2="60" y2="22" stroke="black" stroke-width="4"/>
+  <path d="M16,50 L40,37 A8,8 0 0,1 40,50 Z"></path>
+</svg>

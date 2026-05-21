@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/tree">
+        <file>treeimg/dor.svg</file>
+        <file>treeimg/km.svg</file>
+        <file>treeimg/prpoint.svg</file>
+        <file>treeimg/put.svg</file>
+        <file>treeimg/str.svg</file>
+        <file>treeimg/vetka.svg</file>
+        <file>treeimg/szd.svg</file>
+        <file>treeimg/gr.svg</file>
+        <file>treeimg/tup.svg</file>
+        <file>treeimg/stacion.svg</file>
+    </qresource>
+</RCC>
