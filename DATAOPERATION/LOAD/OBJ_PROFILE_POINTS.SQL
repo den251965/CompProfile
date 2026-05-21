@@ -1,0 +1,15 @@
+SELECT 
+a.ID,
+a.SYSCOORD,
+a.PROF_ABS,
+a.UKL,
+a.PLAN,
+a.PLAN_SR,
+a.UROV,
+a.UROV_SR
+
+FROM 
+OBJ_PROFILE_POINTS a
+
+order by 
+a.SYSCOORD

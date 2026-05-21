@@ -1,0 +1,13 @@
+UPDATE OBJ_OBJECT_WAY 
+
+SET ID_OBJ_PRMET_OPRN = :p2, 
+    ID_OBJ_OBJECT_WAY_PARENT = :p3,
+    ID_OBJ_OBJECT_WAY_BEGIN = :p4,
+    ID_SPR_TYPEOBJ = :p5,
+    LENGT = :p6,
+    NAME = :p7,
+    ID_SPR_SIDE = :p8,
+    ID_OBJ_OBJECT_WAY_END = :p9,
+    ID_OBJ_OPRAT = :p10
+
+WHERE ID = :p1

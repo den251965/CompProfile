@@ -1,0 +1,7 @@
+SELECT 
+ID,
+NAME,
+S_NAME
+
+FROM 
+SPR_SIDE

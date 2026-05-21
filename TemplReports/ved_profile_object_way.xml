@@ -1,0 +1,132 @@
+<report group="Отчеты профиля" name="Ведомость объектов пути">
+<out_file>%1_%2_Ведомость объектов пути.html</out_file>
+<sql id="1">
+SELECT
+    (prof.SYSCOORD -axis.SYSCOORD) / 1000 as OS,
+    CAST(
+    COALESCE(oper.KM, apply.KM) * 10.0 + COALESCE(oper.M, apply.M) / 100.0 AS INTEGER) 
+     || '+' || 
+    (CAST(COALESCE(oper.M, apply.M) AS INTEGER) % 100) as PIKETAJ,
+    b.NAME as TYPE,
+    a.NAME,
+    printf("%.2f", ROUND((SELECT PROFILE FROM COMPUTE_REFERENCE_POINT WHERE ID = prof.ID) / 1000.0, 2)) as PROFILE    
+        
+FROM
+    OBJ_OBJECT_WAY a
+INNER JOIN SPR_TYPEOBJ b on b.ID = a.ID_SPR_TYPEOBJ
+LEFT JOIN COMPUTE_OPER_POINTS_WAYCOORD oper ON oper.ID = a.ID_OBJ_OPRAT AND a.ID_OBJ_PRMET_OPRN = -1
+LEFT JOIN COMPUTE_APPLY_POINTS_WAYCOORD apply ON apply.ID = a.ID_OBJ_PRMET_OPRN AND a.ID_OBJ_PRMET_OPRN != -1
+LEFT JOIN OBJ_OPRAT oper_1 ON oper_1.ID = a.ID_OBJ_OPRAT AND a.ID_OBJ_PRMET_OPRN = -1
+LEFT JOIN OBJ_PRMET_OPRN apply_1 ON apply_1.ID = a.ID_OBJ_PRMET_OPRN AND a.ID_OBJ_PRMET_OPRN != -1
+LEFT JOIN OBJ_PROFILE_POINTS prof ON prof.ID = COALESCE(oper_1.ID_OBJ_PROFILE_POINTS, apply_1.ID_OBJ_PROFILE_POINTS)
+LEFT JOIN (
+    SELECT 
+        prof_axis.SYSCOORD as SYSCOORD
+    FROM OBJ_OBJECT_WAY axis
+    LEFT JOIN OBJ_OPRAT oper_axis ON oper_axis.ID = axis.ID_OBJ_OPRAT AND axis.ID_OBJ_PRMET_OPRN = -1
+    LEFT JOIN OBJ_PRMET_OPRN apply_axis ON apply_axis.ID = axis.ID_OBJ_PRMET_OPRN AND axis.ID_OBJ_PRMET_OPRN != -1
+    LEFT JOIN OBJ_PROFILE_POINTS prof_axis ON prof_axis.ID = COALESCE(oper_axis.ID_OBJ_PROFILE_POINTS, apply_axis.ID_OBJ_PROFILE_POINTS)
+    WHERE 
+       axis.ID_SPR_TYPEOBJ BETWEEN 1 AND 5
+    LIMIT 1) axis ON 1 = 1
+LEFT JOIN (
+    SELECT 
+        MAX(prof_border.SYSCOORD) as MAXIM, MIN(prof_border.SYSCOORD) as MINIM
+    FROM 
+    OBJ_BORDER_WAY brd
+    LEFT JOIN OBJ_OBJECT_WAY obj_brd ON obj_brd.ID = brd.ID_OBJ_OBJECT_WAY
+    LEFT JOIN OBJ_OPRAT oper_brd ON oper_brd.ID = obj_brd.ID_OBJ_OPRAT AND obj_brd.ID_OBJ_PRMET_OPRN = -1
+    LEFT JOIN OBJ_PRMET_OPRN apply_brd ON apply_brd.ID = obj_brd.ID_OBJ_PRMET_OPRN AND obj_brd.ID_OBJ_PRMET_OPRN != -1
+    LEFT JOIN OBJ_PROFILE_POINTS prof_border ON prof_border.ID = COALESCE(oper_brd.ID_OBJ_PROFILE_POINTS, apply_brd.ID_OBJ_PROFILE_POINTS)
+    WHERE brd.ID_SPR_TYPEBORDER = 0) border ON 1 = 1
+
+WHERE
+    a.LENGT = 0 AND prof.SYSCOORD BETWEEN border.MINIM AND border.MAXIM
+    
+ORDER BY
+    COALESCE(oper.KM, apply.KM),
+    COALESCE(oper.M, apply.M)   
+</sql>
+<sql id="2">
+SELECT 
+        (MAX(prof_border.SYSCOORD) - MIN(prof_border.SYSCOORD)) / 1000 as LEN
+    FROM 
+    OBJ_BORDER_WAY brd
+    LEFT JOIN OBJ_OBJECT_WAY obj_brd ON obj_brd.ID = brd.ID_OBJ_OBJECT_WAY
+    LEFT JOIN OBJ_OPRAT oper_brd ON oper_brd.ID = obj_brd.ID_OBJ_OPRAT AND obj_brd.ID_OBJ_PRMET_OPRN = -1
+    LEFT JOIN OBJ_PRMET_OPRN apply_brd ON apply_brd.ID = obj_brd.ID_OBJ_PRMET_OPRN AND obj_brd.ID_OBJ_PRMET_OPRN != -1
+    LEFT JOIN OBJ_PROFILE_POINTS prof_border ON prof_border.ID = COALESCE(oper_brd.ID_OBJ_PROFILE_POINTS, apply_brd.ID_OBJ_PROFILE_POINTS)
+    WHERE brd.ID_SPR_TYPEBORDER = 0
+</sql>
+<sql id="3">
+SELECT 
+        (MAX(prof_border.SYSCOORD) - MIN(prof_border.SYSCOORD)) / 1000 as LEN
+    FROM 
+    OBJ_BORDER_WAY brd
+    LEFT JOIN OBJ_OBJECT_WAY obj_brd ON obj_brd.ID = brd.ID_OBJ_OBJECT_WAY
+    LEFT JOIN OBJ_OPRAT oper_brd ON oper_brd.ID = obj_brd.ID_OBJ_OPRAT AND obj_brd.ID_OBJ_PRMET_OPRN = -1
+    LEFT JOIN OBJ_PRMET_OPRN apply_brd ON apply_brd.ID = obj_brd.ID_OBJ_PRMET_OPRN AND obj_brd.ID_OBJ_PRMET_OPRN != -1
+    LEFT JOIN OBJ_PROFILE_POINTS prof_border ON prof_border.ID = COALESCE(oper_brd.ID_OBJ_PROFILE_POINTS, apply_brd.ID_OBJ_PROFILE_POINTS)
+    WHERE brd.ID_SPR_TYPEBORDER = 1
+</sql>
+<sql id="4">
+SELECT 
+        (MAX(prof_border.SYSCOORD) - MIN(prof_border.SYSCOORD)) / 1000 as LEN
+    FROM 
+    OBJ_BORDER_WAY brd
+    LEFT JOIN OBJ_OBJECT_WAY obj_brd ON obj_brd.ID = brd.ID_OBJ_OBJECT_WAY
+    LEFT JOIN OBJ_OPRAT oper_brd ON oper_brd.ID = obj_brd.ID_OBJ_OPRAT AND obj_brd.ID_OBJ_PRMET_OPRN = -1
+    LEFT JOIN OBJ_PRMET_OPRN apply_brd ON apply_brd.ID = obj_brd.ID_OBJ_PRMET_OPRN AND obj_brd.ID_OBJ_PRMET_OPRN != -1
+    LEFT JOIN OBJ_PROFILE_POINTS prof_border ON prof_border.ID = COALESCE(oper_brd.ID_OBJ_PROFILE_POINTS, apply_brd.ID_OBJ_PROFILE_POINTS)
+    WHERE brd.ID_SPR_TYPEBORDER = 2
+</sql>
+
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<meta codepage="utf-8"/>
+</head>
+<STYLE>         table { border-collapse: collapse; }
+				tr    { font-size:10pt; }
+       @media screen { /* Стиль для отображения в браузере */
+				tr.a   { background-color: #ffffcc; color: black; }
+				tr.b   { background-color: #ffff99; color: black; }
+				tr.c   { background-color: #ffff66; color: black; }
+				tr.d   { background-color: #ffcc33; color: black; }
+				a:link    { color: blue; }
+				a:visited { color: blue; }
+				a:hover   { color: red; }
+			 }
+			 @media print { /* Стиль для отображения в при печати */ }
+</STYLE> 
+<body>
+<h3 align="center">Ведомость объектов пути 
+<br>%1 "%2" путь: "%3"</br>
+</h3>
+<!-- Шапка таблицы -->
+<table align="center" border="1" bordercolor="black" cellspacing="0" rules="all" width="100%">
+<tr align="center" class="d">
+<th>Расстояние до оси, м</th>
+<th>Пикетаж</th>
+<th>Объект</th>
+<th>Имя</th>
+<th>Отметка, м</th>
+</tr>
+<tr align="center" class="c">{{QUERY_RESULTS_1}}</tr>
+<tr class="b"><td class="all" colspan="5" height="2"></td></tr>
+<tr align="center" class="d">
+<td colspan="2">Полная длина пути, м</td>
+<td colspan="3">{{QUERY_RESULTS_2}}</td>
+</tr>
+<tr align="center" class="d">
+<td colspan="2">Полезная длина пути (четная), м</td>
+<td colspan="3">{{QUERY_RESULTS_3}}</td>
+</tr>
+<tr align="center" class="d">
+<td colspan="2">Полезная длина пути (нечетная), м</td>
+<td colspan="3">{{QUERY_RESULTS_4}}</td>
+</tr>
+</table>
+</body>
+</html>
+</report>

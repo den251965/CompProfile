@@ -1,0 +1,9 @@
+SELECT 
+a.ID,
+a.ID_OBJ_PROFILE_POINTS
+
+FROM 
+OBJ_INFLECTION_POINTS a
+
+order by 
+a.ID

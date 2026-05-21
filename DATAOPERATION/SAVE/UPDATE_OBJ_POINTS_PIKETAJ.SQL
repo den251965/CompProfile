@@ -1,0 +1,7 @@
+UPDATE OBJ_POINTS_PIKETAJ
+
+SET ID_OBJ_OBJECT_WAY = :p2,
+    KM = :p3,
+    M = :p4
+
+WHERE ID = :p1
