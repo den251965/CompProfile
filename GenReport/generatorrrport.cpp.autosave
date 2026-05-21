@@ -1,0 +1,12 @@
+#include "generatorrrport.h"
+
+const QString GeneratorRrport::TreeZapDir()
+{
+    return QCoreApplication::applicationDirPath() + "/DATAOPERATION/LOAD/";
+};
+
+
+GeneratorRrport::GeneratorRrport(const DataFiles* current_file, QWidget *parent)
+{
+
+}
